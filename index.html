@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umamah — Software Engineer</title>
+<meta name="description" content="Portofolio Umamah, mahasiswi Software Engineering Technology di IDN Polytechnic dan web developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Alex+Brush&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E1;
+    --cream-2:#F5EAD0;
+    --paper:#FFFBF4;
+    --maroon:#6B1A1A;
+    --maroon-2:#8C2A2A;
+    --maroon-soft:#A54A4A;
+    --blue:#B9D3EA;
+    --blue-sel:#4A8FE7;
+    --ink:#2A1A1A;
+    --muted:#7A5C5C;
+    --pink:#F4A6C0;
+    --orange:#F9A55B;
+    --sky:#8FB8F2;
+    --lime:#B9DE6A;
+    --card:#FFFBF2;
+    --shadow:0 10px 30px rgba(107,26,26,.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1100px,100% - 32px);margin-inline:auto}
+  section{position:relative}
+  .script{font-family:'Alex Brush',cursive;font-weight:400}
+  .display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,243,225,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,26,26,.08)}
+  nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:700;letter-spacing:.08em;color:var(--maroon);font-size:1.05rem}
+  .nav-links{display:flex;gap:34px;list-style:none;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .nav-links a{position:relative;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--maroon);transition:.3s}
+  .nav-links a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;cursor:pointer;color:var(--maroon)}
+  .burger svg{width:28px;height:28px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:56px 0 90px}
+  .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .hero-title{position:relative;text-align:center;margin-bottom:22px;padding-top:30px}
+  .hero-title .script{position:absolute;top:-6px;left:2%;font-size:clamp(3.4rem,8vw,6rem);color:#F48FB1;text-shadow:2px 2px 0 var(--cream),-2px -2px 0 var(--cream),2px -2px 0 var(--cream),-2px 2px 0 var(--cream),0 3px 0 var(--cream),3px 0 0 var(--cream),0 6px 14px rgba(107,26,26,.25);transform:rotate(-8deg);line-height:1;z-index:2}
+  .hero-title .display{display:block;font-size:clamp(4rem,11vw,8rem);line-height:.95;color:var(--maroon)}
+  .hero-desc{text-align:center;color:var(--muted);max-width:430px;margin:0 auto 30px}
+  .select-box{position:relative;display:block;width:max-content;margin:0 auto 30px;padding:10px 30px;background:#DCEBFB;color:var(--maroon);font-weight:700;letter-spacing:.06em;font-size:1rem;border:1.5px solid var(--blue-sel);transition:.25s}
+  .select-box:hover{background:var(--maroon);color:var(--cream)}
+  .select-box i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue-sel)}
+  .select-box i:nth-child(1){top:-5px;left:-5px}.select-box i:nth-child(2){top:-5px;right:-5px}
+  .select-box i:nth-child(3){bottom:-5px;left:-5px}.select-box i:nth-child(4){bottom:-5px;right:-5px}
+  .select-box .lbl{position:absolute;top:-24px;left:-1px;background:var(--blue-sel);color:#fff;font:500 .62rem 'JetBrains Mono',monospace;padding:2px 6px;letter-spacing:0}
+  .hero-social{display:flex;justify-content:center;gap:28px}
+  .hero-social a{color:var(--maroon);transition:.25s}
+  .hero-social a:hover{transform:translateY(-3px);color:var(--maroon-soft)}
+  .hero-social svg{width:30px;height:30px}
+
+  .hero-visual{position:relative;justify-self:center;width:min(400px,86vw);padding:40px 46px 50px}
+  .photo-card{position:relative;aspect-ratio:4/5;background:var(--blue);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}
+  .photo-card img{width:100%;height:100%;object-fit:cover}
+  /* fokuskan foto ke wajah */
+  [data-photo] img{object-position:55% 45%;transform:scale(1.0);transform-origin:55% 42%}
+  .window-body img{transform:none;object-position:center 60%}
+  .initial{font-family:'Anton',sans-serif;font-size:7rem;color:var(--maroon)}
+  .photo-name{text-align:center;font-weight:700;letter-spacing:.08em;color:var(--maroon);margin-top:12px;position:relative}
+  .cursor{position:absolute;right:-6px;bottom:-26px;width:34px;height:34px;color:var(--ink);animation:tap 2.4s ease-in-out infinite}
+  @keyframes tap{50%{transform:translate(-4px,-4px) scale(.94)}}
+  .folder-ic{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 .66rem 'JetBrains Mono',monospace;color:var(--ink);animation:float 5s ease-in-out infinite;z-index:2}
+  .folder-ic svg{width:76px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+  .folder-ic.f1{top:0;left:0}
+  .folder-ic.f2{top:12px;right:-8px;animation-delay:1.2s}
+  .folder-ic.f3{top:46%;left:-18px;animation-delay:2.1s}
+  .folder-ic.f4{bottom:40px;right:-14px;animation-delay:.6s}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);padding:90px 0}
+  .about .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+  .window{position:relative;justify-self:center;width:min(340px,82vw);background:var(--blue);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--maroon)}
+  .window-bar{height:30px;background:var(--ink);display:flex;align-items:center;gap:7px;padding:0 10px}
+  .window-bar span{width:11px;height:11px;border-radius:50%}
+  .window-bar span:nth-child(1){background:#FF5F57}.window-bar span:nth-child(2){background:#FEBC2E}.window-bar span:nth-child(3){background:#28C840}
+  .window-body{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+  .window-body img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-size:clamp(3rem,6vw,4.4rem);color:var(--maroon);line-height:1.1;margin-bottom:18px}
+  .about p{font-size:1.05rem;margin-bottom:16px;text-align:justify}
+  .about p b{color:var(--maroon)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 24px}
+  .fact{background:var(--card);border:1px solid rgba(107,26,26,.15);border-radius:999px;padding:6px 14px;font-size:.82rem}
+  .fact b{color:var(--maroon)}
+  .logo-strip{background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:16px 20px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .logo-strip span{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;opacity:.9;transition:.2s}
+  .logo-strip span:hover{opacity:1;color:var(--blue)}
+
+  /* ---------- WORK INCLUDES ---------- */
+  .work{padding:90px 0}
+  .big-title{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--maroon);text-align:center;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:56px}
+  .work-card h3{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;color:var(--maroon)}
+  .work-card p{font-size:.9rem;color:var(--muted)}
+  .thumb{aspect-ratio:16/10;border:2px solid var(--ink);background:var(--paper);overflow:hidden;position:relative;transition:.3s;box-shadow:6px 6px 0 var(--blue)}
+  .work-card:hover .thumb{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--maroon)}
+  /* thumb 1: code */
+  .t-code{background:#1E1A1F;padding:14px;font:500 .7rem/1.7 'JetBrains Mono',monospace;color:#E9DCCB}
+  .t-code .k{color:#F4A6C0}.t-code .s{color:#B9DE6A}.t-code .f{color:#8FB8F2}.t-code .c{color:#7d6f6f}
+  /* thumb 2: wireframe */
+  .t-ui{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px;background:var(--cream-2)}
+  .t-ui div{background:#fff;border-radius:4px}
+  .t-ui .side{display:grid;gap:6px;padding:8px;align-content:start}
+  .t-ui .side i{height:8px;border-radius:3px;background:var(--blue)}
+  .t-ui .side i:first-child{background:var(--maroon);width:60%}
+  .t-ui .main{display:grid;grid-template-rows:auto 1fr;gap:8px;padding:8px;background:transparent}
+  .t-ui .hdr{height:26px;background:var(--maroon);border-radius:4px}
+  .t-ui .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:transparent}
+  .t-ui .row b{background:#fff;border-radius:4px;border-top:6px solid var(--pink)}
+  .t-ui .row b:nth-child(2){border-color:var(--orange)}.t-ui .row b:nth-child(3){border-color:var(--lime)}
+  /* thumb 3: api */
+  .t-api{display:grid;place-items:center;background:var(--paper)}
+  .t-api svg{width:92%;height:auto}
+
+  /* ---------- RESUME ROW ---------- */
+  .resume{padding:10px 0 90px}
+  .resume .container{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .resume h3{font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:18px;font-weight:700}
+  .timeline{border-left:2px solid var(--maroon);padding-left:18px;display:grid;gap:22px}
+  .timeline .item{position:relative}
+  .timeline .item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--maroon);border:3px solid var(--cream)}
+  .item small{color:var(--muted);font-size:.78rem}
+  .item h4{font-size:.88rem;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
+  .item p{font-size:.85rem;color:var(--muted)}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .tool{width:46px;height:46px;border-radius:10px;background:var(--card);border:1px solid rgba(107,26,26,.15);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:var(--maroon);transition:.25s}
+  .tool:hover{background:var(--maroon);color:var(--cream);transform:translateY(-3px)}
+
+  /* ---------- STRIPES ---------- */
+  .stripes{background:repeating-linear-gradient(90deg,var(--blue) 0 44px,var(--cream) 44px 88px)}
+  .stripe-band{height:120px;background:repeating-linear-gradient(90deg,var(--cream) 0 30px,var(--blue) 30px 60px)}
+  .section-title{font-family:'Anton',sans-serif;color:var(--maroon);text-align:center;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;text-transform:uppercase;font-weight:400}
+  .title-pill{display:inline-block;background:var(--cream);padding:10px 34px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--maroon)}
+
+  /* ---------- TECH STACK ---------- */
+  .stack{padding:80px 0}
+  .stack-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;margin-top:50px}
+  .stack-col{display:grid;gap:70px}
+  .stack-col.left{justify-items:end}
+  .stack-col.right{justify-items:start}
+  .folder{position:relative;color:var(--ink);padding:22px 24px 20px;border-radius:4px 14px 14px 14px;width:220px;box-shadow:var(--shadow);transition:.3s;background:var(--c)}
+  .folder::before{content:"";position:absolute;top:-14px;left:0;width:90px;height:16px;background:var(--c);border-radius:8px 8px 0 0}
+  .folder:hover{transform:translateY(-6px) rotate(-1deg)}
+  .folder h4{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.3rem;font-weight:400;letter-spacing:.02em;margin-bottom:4px}
+  .folder p{font-size:.76rem;font-family:'JetBrains Mono',monospace}
+  .folder small{position:absolute;bottom:-20px;left:0;font:500 .66rem 'JetBrains Mono',monospace;color:var(--ink);background:var(--cream);padding:0 6px}
+  .stack-center{width:min(280px,70vw);aspect-ratio:3/4;border-radius:160px 160px 20px 20px;background:#1E1A1F;border:6px solid var(--maroon);overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+  .stack-center pre{font:500 .8rem/1.7 'JetBrains Mono',monospace;color:#E9DCCB;padding:20px;white-space:pre-wrap}
+  .stack-center .k{color:#F4A6C0}.stack-center .s{color:#B9DE6A}.stack-center .f{color:#8FB8F2}
+
+  /* ---------- HIGHLIGHTS ---------- */
+  .highlights{background:var(--blue);padding-bottom:80px}
+  .highlights .stripe-band{margin-bottom:-60px}
+  .hl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:40px}
+  .card{background:var(--card);border-radius:var(--radius);padding:0 18px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card-head{position:relative;align-self:center;background:var(--cream-2);color:var(--maroon);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 20px;border-radius:0 0 12px 12px;margin-bottom:18px;text-align:center}
+  .card-head::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top-color:var(--maroon)}
+  .card .note{font-size:.74rem;color:var(--muted);text-align:center;margin-top:auto;padding-top:12px}
+  .span-3{grid-column:span 3}.span-2{grid-column:span 2}
+  .pie-wrap{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap}
+  .pie{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--maroon) 0 100%);box-shadow:inset 0 0 0 4px var(--cream)}
+  .legend{list-style:none;font-size:.8rem;display:grid;gap:6px}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .hbars{display:grid;gap:12px}
+  .hbar{display:grid;grid-template-columns:76px 1fr 42px;align-items:center;gap:10px;font-size:.78rem}
+  .hbar .track{height:20px;background:var(--cream-2);border-radius:4px;overflow:hidden}
+  .hbar .fill{height:100%;background:var(--maroon);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .hbar b{color:var(--maroon);text-align:right}
+  .pills{display:grid;gap:9px}
+  .pill-bar{display:grid;grid-template-columns:1fr 38px;gap:8px;align-items:center;font-size:.75rem}
+  .pill-bar .track{background:var(--cream-2);border-radius:999px;height:22px;overflow:hidden}
+  .pill-bar .fill{height:100%;background:var(--maroon);color:var(--cream);border-radius:999px;padding-left:12px;display:flex;align-items:center;font-weight:600;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+  .vbars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:0 6px;border-bottom:2px solid var(--cream-2)}
+  .vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem}
+  .vbar .col{width:100%;background:var(--maroon);border-radius:6px 6px 0 0;height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1);display:flex;justify-content:center;color:var(--cream);font-weight:600;padding-top:4px;font-size:.72rem}
+  .vbar span{margin-top:6px;color:var(--muted)}
+  .line svg{width:100%;height:150px;overflow:visible}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{padding:0 0 90px}
+  .projects .stripe-band{height:160px;display:grid;place-items:center}
+  .projects .sub{text-align:center;max-width:560px;margin:18px auto 30px;color:var(--muted)}
+  .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;border:2px solid var(--maroon);border-radius:12px;padding:6px;width:max-content;max-width:100%;margin:0 auto 46px}
+  .filters button{background:none;border:0;font:600 .75rem 'Poppins',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);padding:8px 16px;border-radius:8px;cursor:pointer;transition:.2s}
+  .filters button.active,.filters button:hover{background:var(--maroon);color:var(--cream)}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .post{text-align:center;transition:.3s}
+  .post:nth-child(3n+2){margin-top:44px}
+  .post:last-child:nth-child(3n+1){grid-column:2}
+  .swipe-hint{display:none;text-align:center;font:500 .75rem 'JetBrains Mono',monospace;color:var(--muted);margin-top:-6px}
+  .post-label{font-family:'Alex Brush',cursive;color:var(--maroon);font-size:1.7rem;line-height:1;margin-bottom:8px}
+  .post-card{background:#fff;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;text-align:left;transition:.3s}
+  .post-card:hover{transform:translateY(-6px)}
+  .post-top{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:.75rem;font-weight:600}
+  .post-top img{width:24px;height:24px;border-radius:50%;border:2px solid var(--maroon-soft)}
+  .post-top .dots{margin-left:auto;letter-spacing:2px;color:var(--muted)}
+  .poster{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative;overflow:hidden}
+  .poster .lang{font-family:'JetBrains Mono',monospace;font-size:.72rem;background:rgba(255,255,255,.85);color:var(--maroon);padding:4px 10px;border-radius:999px;align-self:flex-start}
+  .poster h3{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1;word-break:break-word;text-transform:uppercase}
+  .poster p{font-size:.8rem;opacity:.9;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .poster .deco{position:absolute;right:-30px;bottom:-30px;font-family:'JetBrains Mono',monospace;font-size:9rem;opacity:.12;line-height:1}
+  .shot{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--cream-2);display:block}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:object-position 3s ease,transform .5s ease}
+  .post-card:hover .shot img{object-position:bottom center;transform:scale(1.03)}
+  .shot .lang{position:absolute;top:10px;left:10px;font-family:'JetBrains Mono',monospace;font-size:.7rem;background:rgba(255,251,244,.92);color:var(--maroon);padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .post-body{padding:16px 16px 4px;border-top:6px solid var(--accent)}
+  .post-body h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.5rem;line-height:1.05;color:var(--maroon);margin-bottom:6px}
+  .post-body p{font-size:.84rem;color:var(--muted)}
+  .post-foot{display:flex;align-items:center;gap:14px;padding:10px 12px;font-size:.78rem;color:var(--muted)}
+  .post-foot svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+  .post-foot a{margin-left:auto;color:var(--maroon);font-weight:600}
+  .loading{grid-column:1/-1;text-align:center;color:var(--muted)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--maroon);color:var(--cream);padding:90px 0 40px;text-align:center}
+  .contact .script{font-size:clamp(2.6rem,6vw,4rem);color:var(--blue);line-height:1}
+  .contact h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;margin-bottom:16px}
+  .contact p{opacity:.85;max-width:520px;margin:0 auto 34px}
+  .socials{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:56px}
+  .social{display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--maroon);padding:14px 24px;border-radius:14px;font-weight:600;transition:.25s}
+  .social:hover{transform:translateY(-4px);background:var(--blue)}
+  .social svg{width:22px;height:22px}
+  footer{font-size:.8rem;opacity:.7;border-top:1px solid rgba(251,243,225,.2);padding-top:24px}
+
+  /* ---------- BOTTOM NAV (HP) ---------- */
+  .bottom-nav{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:rgba(255,251,244,.95);backdrop-filter:blur(10px);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--maroon);justify-content:space-around;padding:6px 4px}
+  .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;font-size:.62rem;font-weight:600;color:var(--muted);transition:.2s}
+  .bottom-nav svg{width:22px;height:22px}
+  .bottom-nav a.active{color:var(--cream);background:var(--maroon)}
+
+  /* ---------- REACT FX ---------- */
+  .progress{position:fixed;top:0;left:0;height:4px;z-index:100;background:linear-gradient(90deg,var(--pink),var(--orange),var(--lime),var(--sky));transform-origin:left;width:100%;pointer-events:none}
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;translate:-50% -50%}
+  .cursor-dot{width:8px;height:8px;background:var(--maroon)}
+  .cursor-ring{width:38px;height:38px;border:2px solid var(--maroon);transition:width .25s,height .25s,background .25s,border-color .25s}
+  .cursor-ring.big{width:64px;height:64px;background:rgba(185,211,234,.35);border-color:var(--blue-sel)}
+  @media (pointer:fine){ body.has-cursor, body.has-cursor a, body.has-cursor button{cursor:none} }
+  .typing{text-align:center;font:700 1.05rem 'JetBrains Mono',monospace;color:var(--maroon);margin:-6px 0 14px;min-height:1.6em}
+  .typing .caret{display:inline-block;width:2px;height:1.1em;background:var(--maroon);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #particles-root{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .hero .container{position:relative;z-index:1}
+  .particle{position:absolute;font:700 1.1rem 'JetBrains Mono',monospace;opacity:.22;animation:drift var(--d) ease-in-out infinite alternate;will-change:transform}
+  @keyframes drift{from{transform:translateY(0) rotate(0)}to{transform:translateY(-34px) rotate(25deg)}}
+  .folder-ic{-webkit-text-fill-color:var(--ink);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream),0 0 3px var(--cream);font-weight:700;cursor:grab;pointer-events:auto;user-select:none;touch-action:none;transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
+  .folder-ic.dragging{cursor:grabbing;transition:none;z-index:5}
+  .folder-ic.pop svg{animation:pop .5s ease}
+  @keyframes pop{40%{transform:scale(1.25) rotate(-8deg)}}
+  .drag-hint{position:absolute;left:50%;top:-6px;translate:-50% 0;font:500 .66rem 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
+  .tilt.tilt{transition:transform .15s ease-out,opacity .8s ease;transform-style:preserve-3d}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hl-grid{grid-template-columns:1fr 1fr}
+    .span-3,.span-2{grid-column:span 1}
+    .span-3:first-child{grid-column:span 2}
+    .proj-grid,.work-grid{grid-template-columns:1fr 1fr}
+    .post:nth-child(3n+2){margin-top:0}
+    .post:nth-child(2n){margin-top:44px}
+    .post:last-child:nth-child(3n+1){grid-column:auto}
+    .post:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 17px)}
+  }
+  @media (max-width:760px){
+    /* navigasi: di HP pakai menu bawah ala aplikasi */
+    .nav-links,.burger{display:none}
+    nav .container{height:56px;justify-content:center}
+    .bottom-nav{display:flex}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+    .hero{padding:22px 0 44px}
+    .hero .container,.about .container{grid-template-columns:1fr}
+    .hero-visual{width:min(270px,76vw);padding:30px 32px 40px}
+    .particle{opacity:.14}
+    .folder-ic svg{width:58px;height:48px}
+    .folder-ic.f3{left:-6px}.folder-ic.f2{right:0}.folder-ic.f4{right:-4px}
+    .about{padding:44px 0}
+    .about .container{gap:36px}
+    .work{padding:52px 0}
+    .work-grid{margin-top:30px}
+    .stack{padding:52px 0}
+    .stack-grid{margin-top:30px}
+    .resume{padding:0 0 52px}
+    .contact{padding:56px 0 30px}
+    .big-title{font-size:2.4rem}
+    .about h2{text-align:center}
+    .about p{text-align:left}
+    .facts{justify-content:center}
+    .work-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-16px;padding:4px 16px 18px;scrollbar-width:none}
+    .work-grid::-webkit-scrollbar{display:none}
+    .work-card{flex:0 0 80%;scroll-snap-align:center}
+    .work-card h3{margin-top:12px}
+    .resume .container{grid-template-columns:1fr;gap:28px}
+    .stack-grid{grid-template-columns:1fr;gap:40px}
+    .stack-col{grid-template-columns:1fr 1fr;gap:44px 14px;justify-items:center!important}
+    .stack-center{justify-self:center;order:-1;width:min(230px,64vw)}
+    .stack-center pre{font-size:.68rem;padding:14px}
+    .folder{width:100%;padding:18px 14px}
+    .folder h4{font-size:1.1rem}
+    .hl-grid{grid-template-columns:1fr}
+    .span-3:first-child{grid-column:span 1}
+    /* proyek jadi carousel geser ke samping di HP */
+    .proj-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-16px;padding:6px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .proj-grid::-webkit-scrollbar{display:none}
+    .post{flex:0 0 84%;max-width:340px;scroll-snap-align:center;margin-top:0!important}
+    .swipe-hint{display:block}
+    .filters{margin-bottom:28px}
+    .filters button{padding:8px 12px}
+    /* rapikan hero & foto di layar kecil */
+    .hero-title{padding-top:40px}
+    .hero-title .script{left:0;top:-4px;font-size:3.2rem}
+    .window{width:min(270px,74vw);box-shadow:7px 7px 0 var(--maroon)}
+    .about h2{font-size:2.8rem}
+    .section-title{font-size:2.2rem}
+    .title-pill{padding:8px 22px}
+    .contact .socials{flex-direction:column;align-items:stretch;max-width:300px;margin-inline:auto}
+    .social{justify-content:center}
+    .stripes{background:repeating-linear-gradient(90deg,var(--blue) 0 28px,var(--cream) 28px 56px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- folder icon template -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="fold" viewBox="0 0 76 62"><path d="M4 8a6 6 0 0 1 6-6h18l7 7h31a6 6 0 0 1 6 6v39a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="currentColor"/><path d="M4 20h68v34a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="#fff" opacity=".28"/></symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="container">
+    <a href="#home" class="logo">UMAMAH</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#work">Layanan</a></li>
+      <li><a href="#projects">Proyek</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- menu bawah khusus HP -->
+<div class="bottom-nav" aria-label="Menu">
+  <a href="#home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+  <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tentang</a>
+  <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Layanan</a>
+  <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Kontak</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div id="particles-root"></div>
+  <div class="container">
+    <div class="reveal">
+      <h1 class="hero-title">
+        <span class="script">Umamah</span>
+        <span class="display">Portfolio</span>
+      </h1>
+      <div id="typing-root" class="typing"></div>
+      <p class="hero-desc">Mahasiswi Software Engineering di IDN Polytechnic &amp; web developer. Di sini aku menampilkan proyek, keahlian teknis, dan perjalanan belajarku membangun produk digital.</p>
+      <a href="#contact" class="select-box"><span class="lbl">Button · 240×44</span>AYO TERHUBUNG<i></i><i></i><i></i><i></i></a>
+      <div class="hero-social">
+        <a href="https://instagram.com/ummh36" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://github.com/ummh36-hash" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/umamah36/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <span class="folder-ic f1" style="color:var(--pink)"><svg><use href="#fold"/></svg>frontend_01</span>
+      <span class="folder-ic f2" style="color:var(--orange)"><svg><use href="#fold"/></svg>backend_02</span>
+      <span class="folder-ic f3" style="color:var(--sky)"><svg><use href="#fold"/></svg>projects_03</span>
+      <span class="folder-ic f4" style="color:var(--lime)"><svg><use href="#fold"/></svg>database_04</span>
+      <div class="photo-card" data-photo><span class="initial">U</span></div>
+      <div class="photo-name">UMAMAH
+        <svg class="cursor" viewBox="0 0 24 24" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v1.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.6-2.2L4.5 15.6a1.6 1.6 0 0 1 2.4-2.1L9 15.5"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="window reveal">
+      <div class="window-bar"><span></span><span></span><span></span></div>
+      <div class="window-body"><img src="foto-berdiri.png" alt="Umamah"></div>
+    </div>
+    <div class="reveal">
+      <h2 class="script">Hai, aku Umamah!</h2>
+      <p>Mahasiswi <b>Teknologi Rekayasa Perangkat Lunak di IDN Polytechnic</b> dan <b>web developer</b> yang senang membangun aplikasi yang rapi, cepat, dan mudah digunakan.</p>
+      <p>Aku sedang mendalami <b>pengembangan web, antarmuka pengguna, dan backend</b> — belajar mengubah ide menjadi produk digital yang menyelesaikan masalah nyata dan nyaman dipakai.</p>
+      <div class="facts">
+        <span class="fact">🎓 <b>IDN Polytechnic</b></span>
+        <span class="fact">📍 <b>Cibarusah</b>, Jawa Barat</span>
+      </div>
+      <div class="logo-strip">
+        <span>HTML</span><span>CSS</span><span>JS</span><span>React</span><span>Node</span><span>Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK INCLUDES ================= -->
+<section class="work" id="work">
+  <div class="container">
+    <h2 class="big-title reveal">Karyaku Mencakup</h2>
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="thumb t-code">
+<span class="c">// app.js</span><br>
+<span class="k">const</span> app = <span class="f">createApp</span>({<br>
+&nbsp;&nbsp;name: <span class="s">'portofolio'</span>,<br>
+&nbsp;&nbsp;fast: <span class="k">true</span>,<br>
+&nbsp;&nbsp;responsive: <span class="k">true</span><br>
+});<br>
+app.<span class="f">launch</span>(); <span class="c">// 🚀</span>
+        </div>
+        <h3>Pengembangan Web</h3>
+        <p>Membangun website dan aplikasi web yang responsif, cepat, dan nyaman diakses dari perangkat apa pun.</p>
+      </article>
+      <article class="work-card reveal">
+        <div class="thumb t-ui">
+          <div class="side"><i></i><i></i><i></i><i></i></div>
+          <div class="main"><div class="hdr"></div><div class="row"><b></b><b></b><b></b></div></div>
+        </div>
+        <h3>Desain UI/UX</h3>
+        <p>Merancang tampilan yang bersih dan alur yang intuitif agar pengguna betah dan mudah mencapai tujuannya.</p>
+      </article>
+      <article class="work-card reveal">
+        <div class="thumb t-api">
+          <svg viewBox="0 0 300 180" font-family="JetBrains Mono, monospace" font-size="12">
+            <rect x="14" y="64" width="78" height="52" rx="8" fill="#B9D3EA" stroke="#2A1A1A" stroke-width="2"/><text x="53" y="95" text-anchor="middle" fill="#2A1A1A">Client</text>
+            <rect x="111" y="64" width="78" height="52" rx="8" fill="#6B1A1A" stroke="#2A1A1A" stroke-width="2"/><text x="150" y="95" text-anchor="middle" fill="#FBF3E1">API</text>
+            <rect x="208" y="64" width="78" height="52" rx="8" fill="#B9DE6A" stroke="#2A1A1A" stroke-width="2"/><text x="247" y="95" text-anchor="middle" fill="#2A1A1A">DB</text>
+            <path d="M92 82h17M189 82h17" stroke="#2A1A1A" stroke-width="2" marker-end="url(#ar)"/>
+            <path d="M111 100H94M208 100h-17" stroke="#A54A4A" stroke-width="2" marker-end="url(#ar2)"/>
+            <text x="150" y="40" text-anchor="middle" fill="#A54A4A">GET /api/projects</text>
+            <text x="150" y="146" text-anchor="middle" fill="#7A5C5C">200 OK · JSON</text>
+            <defs>
+              <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#2A1A1A"/></marker>
+              <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#A54A4A"/></marker>
+            </defs>
+          </svg>
+        </div>
+        <h3>Backend &amp; API</h3>
+        <p>Membuat REST API, mengelola database, dan logika server yang aman, terstruktur, serta mudah dikembangkan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUME ROW ================= -->
+<!-- EDIT: ganti isi pengalaman & pendidikan sesuai data aslimu -->
+<section class="resume">
+  <div class="container">
+    <div class="reveal">
+      <h3>Pengalaman</h3>
+      <div class="timeline">
+        <div class="item"><small>Sekarang</small><h4>Mahasiswi Software Engineering</h4><p>IDN Polytechnic</p></div>
+        <div class="item"><small>Sekarang</small><h4>Aspiring Web Developer</h4><p>Proyek pribadi &amp; latihan membangun website</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3>Keahlian</h3>
+      <div class="timeline">
+        <div class="item"><h4>Frontend Development</h4><p>UI responsif, halaman interaktif, komponen yang rapi</p></div>
+        <div class="item"><h4>Backend &amp; Database</h4><p>REST API, pemodelan data, autentikasi</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3>Pendidikan</h3>
+      <div class="timeline">
+        <div class="item"><small>Sekarang</small><h4>IDN Polytechnic</h4><p>Teknologi Rekayasa Perangkat Lunak (Software Engineering Technology)</p></div>
+      </div>
+      <h3 style="margin-top:26px">Tools</h3>
+      <div class="tools">
+        <span class="tool" title="VS Code">VS</span>
+        <span class="tool" title="Git">Git</span>
+        <span class="tool" title="GitHub">GH</span>
+        <span class="tool" title="Figma">Fg</span>
+        <span class="tool" title="Terminal">&gt;_</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH STACK ================= -->
+<section class="stack stripes" id="stack">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="title-pill">Tech Stack-ku</span></h2>
+    <div class="stack-grid">
+      <div class="stack-col left">
+        <div class="folder reveal" style="--c:var(--pink)"><h4>Frontend</h4><p>HTML · CSS · JavaScript · React</p><small>frontend_01</small></div>
+        <div class="folder reveal" style="--c:var(--orange)"><h4>Backend</h4><p>Node.js · PHP · Python</p><small>backend_02</small></div>
+      </div>
+      <div class="stack-center reveal">
+<pre><span class="k">const</span> umamah = {
+  peran: <span class="s">"Web Developer"</span>,
+  kampus: <span class="s">"IDN Polytechnic"</span>,
+  asal: <span class="s">"Bekasi"</span>,
+  suka: [
+    <span class="s">"kode rapi"</span>,
+    <span class="s">"UI cantik"</span>,
+    <span class="s">"kopi ☕"</span>
+  ],
+  <span class="f">siapKolaborasi</span>: <span class="k">true</span>
+};</pre>
+      </div>
+      <div class="stack-col right">
+        <div class="folder reveal" style="--c:var(--sky)"><h4>Database</h4><p>MySQL · PostgreSQL · Firebase</p><small>database_03</small></div>
+        <div class="folder reveal" style="--c:var(--lime)"><h4>UI &amp; Tools</h4><p>Figma · Git · Tailwind</p><small>tools_04</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="projects" id="projects">
+  <div class="stripe-band stripes">
+    <h2 class="section-title reveal"><span class="title-pill">Proyek</span></h2>
+  </div>
+  <div class="container">
+    <p class="sub reveal">Beberapa proyek pilihan yang pernah aku bangun — dari aplikasi web sampai website dan game edukasi.</p>
+    <div class="filters" id="filters"><button class="active" data-f="all">Semua</button></div>
+    <div class="proj-grid" id="grid"></div>
+    <p class="swipe-hint">← geser untuk lihat proyek lain →</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="script reveal">yuk,</p>
+    <h2 class="reveal">Kerja Sama Bareng</h2>
+    <p class="reveal">Punya ide proyek, tawaran kerja, atau sekadar ingin menyapa? Hubungi aku di sini.</p>
+    <div class="socials reveal">
+      <a class="social" href="https://instagram.com/ummh36" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @ummh36
+      </a>
+      <a class="social" href="https://github.com/ummh36-hash" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        ummh36-hash
+      </a>
+      <a class="social" href="https://www.linkedin.com/in/umamah36/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        umamah36
+      </a>
+    </div>
+    <footer>© <span id="yr">2026</span> Umamah · Dibuat dengan ♥ di Cibarusah</footer>
+  </div>
+</section>
+
+<script>
+const GH_USER = 'ummh36-hash';
+const PHOTO = 'foto.jpg'; // taruh fotomu dengan nama foto.jpg di folder ini
+
+/* ---------- Foto: foto.jpg -> avatar GitHub -> inisial ---------- */
+function setPhoto(src, fallback){
+  const img = new Image();
+  img.onload = () => document.querySelectorAll('[data-photo]').forEach(el => {
+    el.innerHTML = ''; const i = img.cloneNode(); i.alt = 'Umamah'; el.appendChild(i);
+  });
+  img.onerror = fallback || (()=>{});
+  img.src = src;
+}
+setPhoto(PHOTO, () => setPhoto(`https://github.com/${GH_USER}.png?size=400`));
+
+/* ---------- Menu bawah HP: tandai bagian yang sedang dilihat ---------- */
+const bnLinks = [...document.querySelectorAll('.bottom-nav a')];
+const bnIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) bnLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+['home','about','work','projects','contact'].forEach(id => { const el = document.getElementById(id); if (el) bnIO.observe(el); });
+
+/* ---------- Tahun di footer ---------- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- Animasi saat scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){
+    e.target.classList.add('show');
+    e.target.querySelectorAll('[data-w]').forEach(f => f.style.width = f.dataset.w);
+    e.target.querySelectorAll('[data-h]').forEach(f => f.style.height = f.dataset.h);
+    io.unobserve(e.target);
+  }
+}), {threshold:.15});
+const observe = () => document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+observe();
+
+/* ---------- Proyek pilihan ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const THEMES = [
+  {bg:'#6B1A1A', fg:'#FBF3E1'}, {bg:'#F4A6C0', fg:'#2A1A1A'}, {bg:'#B9D3EA', fg:'#6B1A1A'},
+  {bg:'#F9A55B', fg:'#2A1A1A'}, {bg:'#1E1A1F', fg:'#FBF3E1'}, {bg:'#B9DE6A', fg:'#2A1A1A'}
+];
+const DECO = {Laravel:'<?', JavaScript:'{}', HTML:'</>', CSS:'#'};
+
+/* EDIT: tambah / hapus / ubah proyek di sini (gambar ada di folder img/projects) */
+const PROJECTS = [
+  { title:'Study Planner', repo:'study-planner', tech:'HTML · CSS · JS', cat:'Web App', img:'img/projects/study-planner.png',
+    desc:'Perencana belajar bertema stiker pastel: jadwal kuliah, tugas & tenggat, kalender, timer Pomodoro, pengingat, dan bisa dipasang sebagai PWA.' },
+  { title:'Cuanis', repo:'cuanis', tech:'Laravel · Livewire', cat:'Web App', img:'img/projects/cuanis.png',
+    desc:'“Dompet manis untuk uang yang rapi” — aplikasi pencatat keuangan: catat pemasukan & pengeluaran, atur budget per kategori, dan pantau grafik bulanan.' },
+  { title:'Booking Salon', repo:'bookingSalonUmam', tech:'Laravel', cat:'Web App', img:'img/projects/booking-salon.png',
+    desc:'Studio Flawless — aplikasi reservasi perawatan kecantikan online lengkap dengan katalog layanan, harga, dan dashboard admin.' },
+  { title:'KIMI Finance', repo:'dashboard-finance', tech:'React · Express', cat:'Web App', img:'img/projects/dashboard-finance.png',
+    desc:'Dashboard keuangan pribadi full-stack dengan login JWT, grafik arus kas, kategori transaksi, dan ekspor CSV.' },
+  { title:'Game Edukasi PAUD', repo:'Folder-Baru', tech:'HTML · JS', cat:'Game', img:'img/projects/game-edukasi.png',
+    demo:'https://game-edukasi-tawny.vercel.app', desc:'Dunia Ceria PAUD — 20 permainan edukasi anak: warna, bentuk, angka, huruf, hewan, dan banyak lagi.' },
+  { title:'Kota Ilmu 3D', repo:'gameEdu', tech:'Three.js · JS', cat:'Game', img:'img/projects/kota-ilmu.png',
+    desc:'Game edukasi 3D open-world: jelajahi kota, temui NPC, dan selesaikan misi kuis, coding logika, serta sejarah untuk mengumpulkan XP & koin.' },
+  { title:'Yayasan Jannatul Firdaus', repo:'yayasan-jannatul-firdaus', tech:'HTML · CSS', cat:'Website', img:'img/projects/jannatul.png',
+    demo:'https://yayasan-jannatul-firdaus.vercel.app', desc:'Website yayasan di Bekasi sebagai pusat dakwah, pendidikan Al-Qur’an, dan kegiatan sosial.' },
+  { title:'Yayasan Salsabila', repo:'yayasan_salsabila', tech:'HTML · Tailwind', cat:'Website', img:'img/projects/salsabila.png',
+    desc:'Website profil yayasan di Cikarang — pusat pembelajaran Qur’an, program tahsin & tahfidz, serta donasi.' },
+  { title:'GlowFit Landing', repo:'GlowFit-Landing', tech:'HTML · CSS', cat:'Website', img:'img/projects/glowfit.png',
+    demo:'https://glow-fit-landing.vercel.app', desc:'Landing page aplikasi kebugaran & nutrisi dengan tipografi tegas dan mockup aplikasi yang modern.' }
+];
+
+function renderGrid(filter='all'){
+  const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === filter);
+  document.getElementById('grid').innerHTML = list.map((p) => {
+    const t = THEMES[PROJECTS.indexOf(p) % THEMES.length];
+    const link = p.demo || `https://github.com/${GH_USER}/${p.repo}`;
+    return `<article class="post reveal">
+      <div class="post-label">${esc(p.cat)}</div>
+      <div class="post-card">
+        <div class="post-top"><img src="https://github.com/${GH_USER}.png?size=60" alt="" onerror="this.style.display='none'">${GH_USER}<span class="dots">•••</span></div>
+        <a class="shot" href="${esc(link)}" target="_blank" rel="noopener">
+          <img src="${esc(p.img)}" alt="Tampilan ${esc(p.title)}" loading="lazy">
+          <span class="lang">${esc(p.tech)}</span>
+        </a>
+        <div class="post-body" style="--accent:${t.bg}">
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.desc)}</p>
+        </div>
+        <div class="post-foot">
+          <a style="margin-left:0" href="https://github.com/${GH_USER}/${esc(p.repo)}" target="_blank" rel="noopener">Kode</a>
+          ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Lihat Demo →</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  observe();
+}
+
+(function renderFilters(){
+  const cats = [...new Set(PROJECTS.map(p => p.cat))];
+  const box = document.getElementById('filters');
+  box.innerHTML = `<button class="active" data-f="all">Semua</button>` + cats.map(c => `<button data-f="${esc(c)}">${esc(c)}</button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    renderGrid(b.dataset.f);
+  };
+})();
+renderGrid();
+
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+</script>
+
+<!-- ================= REACT: animasi interaktif ================= -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script>
+const {
+  useState,
+  useEffect,
+  useRef
+} = React;
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = window.matchMedia('(pointer: fine)').matches;
+
+/* 1. Teks berganti seperti diketik */
+function Typing({
+  words
+}) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState('');
+  const [del, setDel] = useState(false);
+  useEffect(() => {
+    const word = words[i % words.length];
+    if (REDUCED) {
+      setText(word);
+      const t = setTimeout(() => setI(i + 1), 2200);
+      return () => clearTimeout(t);
+    }
+    let t;
+    if (!del && text === word) t = setTimeout(() => setDel(true), 1600);else if (del && text === '') {
+      setDel(false);
+      setI(i + 1);
+    } else t = setTimeout(() => setText(word.slice(0, text.length + (del ? -1 : 1))), del ? 40 : 85);
+    return () => clearTimeout(t);
+  }, [text, del, i]);
+  return /*#__PURE__*/React.createElement("span", null, "> ", text, /*#__PURE__*/React.createElement("span", {
+    className: "caret"
+  }));
+}
+
+/* 2. Bar progres scroll di atas */
+function ScrollProgress() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const on = () => {
+      const h = document.documentElement;
+      setP(h.scrollTop / Math.max(h.scrollHeight - h.clientHeight, 1));
+    };
+    on();
+    window.addEventListener('scroll', on, {
+      passive: true
+    });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "progress",
+    style: {
+      transform: `scaleX(${p})`
+    }
+  });
+}
+
+/* 3. Kursor custom yang mengikuti mouse */
+function Cursor() {
+  const dot = useRef(),
+    ring = useRef();
+  const [big, setBig] = useState(false);
+  useEffect(() => {
+    document.body.classList.add('has-cursor');
+    let x = innerWidth / 2,
+      y = innerHeight / 2,
+      rx = x,
+      ry = y,
+      raf;
+    const move = e => {
+      x = e.clientX;
+      y = e.clientY;
+      setBig(!!e.target.closest('a,button,.folder-ic,.post-card,.thumb'));
+    };
+    const loop = () => {
+      rx += (x - rx) * .18;
+      ry += (y - ry) * .18;
+      dot.current.style.transform = `translate(${x}px,${y}px)`;
+      ring.current.style.transform = `translate(${rx}px,${ry}px)`;
+      raf = requestAnimationFrame(loop);
+    };
+    addEventListener('mousemove', move);
+    loop();
+    return () => {
+      removeEventListener('mousemove', move);
+      cancelAnimationFrame(raf);
+      document.body.classList.remove('has-cursor');
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    ref: ring,
+    className: 'cursor-ring' + (big ? ' big' : '')
+  }), /*#__PURE__*/React.createElement("div", {
+    ref: dot,
+    className: "cursor-dot"
+  }));
+}
+
+/* 4. Simbol kode melayang di hero, ikut bergeser saat mouse bergerak */
+function Particles() {
+  const box = useRef();
+  const items = useRef(Array.from({
+    length: FINE ? 22 : 9
+  }, (_, k) => ({
+    s: ['{ }', '</>', ';', '( )', '=>', '[ ]', '#', '&&', '++', '//'][k % 10],
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    z: .3 + Math.random() * 1.2,
+    d: 4 + Math.random() * 5,
+    c: ['#6B1A1A', '#F4A6C0', '#F9A55B', '#8FB8F2', '#B9DE6A'][k % 5]
+  }))).current;
+  useEffect(() => {
+    if (REDUCED || !FINE) return;
+    const on = e => {
+      const dx = e.clientX / innerWidth - .5,
+        dy = e.clientY / innerHeight - .5;
+      box.current.querySelectorAll('[data-z]').forEach(el => {
+        const z = +el.dataset.z;
+        el.style.translate = `${-dx * 40 * z}px ${-dy * 40 * z}px`;
+      });
+    };
+    addEventListener('mousemove', on);
+    return () => removeEventListener('mousemove', on);
+  }, []);
+  return /*#__PURE__*/React.createElement("div", {
+    ref: box,
+    style: {
+      position: 'absolute',
+      inset: 0
+    }
+  }, items.map((p, k) => /*#__PURE__*/React.createElement("span", {
+    key: k,
+    "data-z": p.z,
+    className: "particle",
+    style: {
+      left: p.x + '%',
+      top: p.y + '%',
+      color: p.c,
+      fontSize: `${.8 + p.z * .6}rem`,
+      '--d': p.d + 's',
+      animationDelay: `-${p.d * Math.random()}s`
+    }
+  }, p.s)));
+}
+
+/* 5. Efek interaktif pada elemen yang sudah ada */
+function Interactions() {
+  useEffect(() => {
+    if (REDUCED) return;
+    const offs = [];
+    const listen = (t, ev, fn, o) => {
+      t.addEventListener(ev, fn, o);
+      offs.push(() => t.removeEventListener(ev, fn, o));
+    };
+
+    // a) Tilt 3D pada kartu (pakai delegasi supaya kartu proyek dari GitHub ikut kena)
+    if (FINE) {
+      const SEL = '.hero-visual,.window,.post-card,.thumb,.folder,.card';
+      let cur = null;
+      listen(document, 'mousemove', e => {
+        const el = e.target.closest(SEL);
+        if (cur && cur !== el) {
+          cur.style.transform = '';
+          cur = null;
+        }
+        if (!el) return;
+        const rv = el.closest('.reveal');
+        if (rv && !rv.classList.contains('show')) return;
+        cur = el;
+        el.classList.add('tilt');
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - .5,
+          py = (e.clientY - r.top) / r.height - .5;
+        const k = el.matches('.hero-visual,.window') ? 10 : 7;
+        el.style.transform = `perspective(900px) rotateY(${px * k}deg) rotateX(${-py * k}deg) scale(1.02)`;
+      });
+      listen(document, 'mouseleave', () => {
+        if (cur) cur.style.transform = '';
+        cur = null;
+      });
+
+      // b) Tombol "magnet" yang tertarik ke kursor
+      document.querySelectorAll('.select-box,.btn,.social,.hero-social a').forEach(el => {
+        listen(el, 'mousemove', e => {
+          const r = el.getBoundingClientRect();
+          el.style.translate = `${(e.clientX - r.left - r.width / 2) * .3}px ${(e.clientY - r.top - r.height / 2) * .4}px`;
+        });
+        listen(el, 'mouseleave', () => el.style.translate = '');
+      });
+    }
+
+    // c) Folder di hero bisa di-drag lalu memantul balik; klik = lompat ke bagian terkait
+    const TARGET = {
+      f1: '#stack',
+      f2: '#stack',
+      f3: '#projects',
+      f4: '#stack'
+    };
+    document.querySelectorAll('.folder-ic').forEach(el => {
+      let sx,
+        sy,
+        moved = false,
+        down = false;
+      listen(el, 'pointerdown', e => {
+        down = true;
+        moved = false;
+        sx = e.clientX;
+        sy = e.clientY;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('dragging');
+      });
+      listen(el, 'pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - sx,
+          dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        el.style.translate = `${dx}px ${dy}px`;
+      });
+      const up = () => {
+        if (!down) return;
+        down = false;
+        el.classList.remove('dragging');
+        el.style.translate = '';
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+        if (!moved) {
+          const key = [...el.classList].find(c => TARGET[c]);
+          setTimeout(() => document.querySelector(TARGET[key])?.scrollIntoView({
+            behavior: 'smooth'
+          }), 300);
+        }
+      };
+      listen(el, 'pointerup', up);
+      listen(el, 'pointercancel', up);
+    });
+    return () => offs.forEach(f => f());
+  }, []);
+  return null;
+}
+
+/* Pasang komponen ke halaman */
+ReactDOM.createRoot(document.getElementById('typing-root')).render( /*#__PURE__*/React.createElement(Typing, {
+  words: ['Web Developer', 'Mahasiswi IDN Polytechnic', 'UI Enthusiast', 'Problem Solver', 'Pecinta kode rapi ✨']
+}));
+ReactDOM.createRoot(document.getElementById('particles-root')).render( /*#__PURE__*/React.createElement(Particles, null));
+const fx = document.createElement('div');
+document.body.appendChild(fx);
+ReactDOM.createRoot(fx).render( /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(ScrollProgress, null), FINE && !REDUCED && /*#__PURE__*/React.createElement(Cursor, null), /*#__PURE__*/React.createElement(Interactions, null)));
+
+// petunjuk kecil di atas foto
+const hint = document.createElement('span');
+hint.className = 'drag-hint';
+hint.textContent = '↔ geser foldernya!';
+document.querySelector('.hero-visual')?.prepend(hint);
+</script>
+</body>
+</html>
