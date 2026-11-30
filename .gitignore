@@ -1,0 +1,18 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Dependensi & log (jika nanti memakai npm)
+node_modules/
+npm-debug.log*
+
+# File lokal / sementara
+*.tmp
+*.bak
+.env
