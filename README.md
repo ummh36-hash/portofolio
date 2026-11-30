@@ -14,7 +14,7 @@ Website portofolio pribadi milik **Umamah**, mahasiswi Teknologi Rekayasa Perang
 - **Pengalaman, Keahlian, Pendidikan, dan Tools** dalam bentuk timeline.
 - **Tech Stack:** Frontend, Backend, Database, serta UI & Tools.
 - **Proyek pilihan:** 9 proyek lengkap dengan screenshot, filter kategori (Web App, Game, Website), serta link ke kode dan demo.
-- **Kontak:** Instagram, GitHub, dan LinkedIn.
+- **Kontak:** Email, Instagram, GitHub, dan LinkedIn.
 - **Animasi:** muncul saat di-scroll, efek miring 3D, tombol magnet, kursor custom, dan bar progres scroll.
 - **Tampilan HP:** menu bawah ala aplikasi, kartu yang bisa digeser ke samping, dan tata letak yang lebih ringkas.
 
@@ -101,6 +101,7 @@ Buka website di Chrome, tekan **F12**, lalu klik ikon **Toggle device toolbar** 
 
 **Umamah**, Mahasiswi Software Engineering Technology, IDN Polytechnic
 
+- Email: [ummh36@gmail.com](mailto:ummh36@gmail.com)
 - GitHub: [@ummh36-hash](https://github.com/ummh36-hash)
 - Instagram: [@ummh36](https://instagram.com/ummh36)
 - LinkedIn: [umamah36](https://www.linkedin.com/in/umamah36/)
